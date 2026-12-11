@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Project } from '../types';
-import { HERO_SCENES, HeroMediaPanel, HeroScene, PanelMotionPreset } from '../data/heroReel';
+import { HERO_SCENES, HeroMediaPanel, HeroScene } from '../data/heroReel';
 import { parseVideoSource } from '../utils/video';
 
 interface HeroProps {
@@ -10,12 +10,6 @@ interface HeroProps {
   onSelectProject: (project: Project) => void;
   onExplorePortfolio?: () => void;
 }
-
-const MOTION_CLASS: Record<PanelMotionPreset, string> = {
-  'drift-in': 'animate-[cinema-drift-in_13s_ease-in-out_infinite_alternate]',
-  'drift-out': 'animate-[cinema-drift-out_14s_ease-in-out_infinite_alternate]',
-  'pan-subtle': 'animate-[cinema-pan-subtle_15s_ease-in-out_infinite_alternate]',
-};
 
 interface MediaPanelCanvasProps {
   panel: HeroMediaPanel;
@@ -26,13 +20,9 @@ interface MediaPanelCanvasProps {
 function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvasProps) {
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const parsed = useMemo(() => parseVideoSource(panel.videoUrl), [panel.videoUrl]);
-
-  useEffect(() => {
-    setVideoReady(false);
-    setVideoError(false);
-  }, [panel.id, panel.videoUrl]);
 
   const canPlayMp4 = !videoError && parsed.type === 'mp4' && Boolean(parsed.heroBackgroundEmbedUrl);
   const canPlayIframe =
@@ -40,7 +30,30 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
     (parsed.type === 'vimeo' || parsed.type === 'youtube') &&
     Boolean(parsed.heroBackgroundEmbedUrl);
 
-  const motionClass = MOTION_CLASS[panel.motionPreset || 'drift-in'];
+  useEffect(() => {
+    setVideoReady(false);
+    setVideoError(false);
+  }, [panel.id, panel.videoUrl]);
+
+  useEffect(() => {
+    if (!canPlayMp4) return;
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+
+    if (videoEl.readyState >= 2) {
+      setVideoReady(true);
+    }
+
+    const playPromise = videoEl.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay may be deferred by browser policy until user interaction
+      });
+    }
+  }, [canPlayMp4, parsed.heroBackgroundEmbedUrl]);
 
   return (
     <div
@@ -49,30 +62,22 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
         onOpenLinkedProject ? 'cursor-pointer' : ''
       }`}
     >
-      {/* Instant full-bleed cinema poster with slow organic drift */}
-      {panel.poster && (
-        <img
-          src={panel.poster}
-          alt={panel.credit}
-          referrerPolicy="no-referrer"
-          className={`h-full w-full object-cover will-change-transform ${motionClass}`}
-        />
-      )}
-
-      {/* Native HTML5 MP4 video layer (seamless fade-in once buffered) */}
+      {/* Native HTML5 video layer (direct playback without poster or preview thumbnail) */}
       {canPlayMp4 && parsed.heroBackgroundEmbedUrl && (
         <video
+          ref={videoRef}
           key={parsed.heroBackgroundEmbedUrl}
           src={parsed.heroBackgroundEmbedUrl}
-          poster={panel.poster || undefined}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
           onError={() => setVideoError(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
             videoReady ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -81,7 +86,7 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
       {/* Chromeless muted autoplay Vimeo / YouTube layer */}
       {canPlayIframe && parsed.heroBackgroundEmbedUrl && (
         <div
-          className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-1000 ${
+          className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${
             videoReady ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -89,11 +94,9 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
             key={parsed.heroBackgroundEmbedUrl}
             src={parsed.heroBackgroundEmbedUrl}
             title={panel.credit}
-            allow="autoplay; fullscreen; picture-in-picture"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
-            onLoad={() => {
-              window.setTimeout(() => setVideoReady(true), 500);
-            }}
+            onLoad={() => setVideoReady(true)}
             className={
               mode === 'vertical'
                 ? 'absolute left-1/2 top-1/2 h-[112%] w-[112%] min-w-[56.25vh] -translate-x-1/2 -translate-y-1/2 border-0'
@@ -102,9 +105,6 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
           />
         </div>
       )}
-
-      {/* Subtle hover luminance lift when panel links to a project */}
-      <div className="pointer-events-none absolute inset-0 bg-[#060606]/12 transition-opacity duration-500 group-hover:opacity-0" />
     </div>
   );
 }
@@ -141,18 +141,6 @@ export default function Hero({ projects, scenes, onSelectProject }: HeroProps) {
     }, activeScene.durationMs);
     return () => window.clearTimeout(timer);
   }, [sceneIndex, activeScene.durationMs, goToScene, cycleKey, activeScenes.length]);
-
-  // Preload next scene posters for zero-flicker transitions
-  useEffect(() => {
-    if (activeScenes.length <= 1) return;
-    const nextScene = activeScenes[(sceneIndex + 1) % activeScenes.length];
-    nextScene?.panels.forEach((panel) => {
-      if (panel.poster) {
-        const img = new Image();
-        img.src = panel.poster;
-      }
-    });
-  }, [sceneIndex, activeScenes]);
 
   const findLinkedProject = useCallback(
     (projectId?: string) => {

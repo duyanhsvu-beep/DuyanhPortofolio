@@ -21,6 +21,11 @@ Object.entries(discoveredImages).forEach(([path, resolvedUrl]) => {
   }
 });
 
+const publicMediaRefByLowerPath: Record<string, string> = {};
+publicMediaAssets.forEach((asset) => {
+  publicMediaRefByLowerPath[asset.ref.toLowerCase()] = asset.ref;
+});
+
 /**
  * Resolves any media reference (`asset:<file>`, `local:<id>`, `/media/...`, or `https://...`)
  * into a browser-ready URL.
@@ -40,6 +45,10 @@ export function resolveMediaRef(
   if (trimmed.startsWith('local:')) {
     const id = trimmed.slice('local:'.length);
     return localObjectUrls[id] || '';
+  }
+
+  if (trimmed.toLowerCase().startsWith('/media/')) {
+    return publicMediaRefByLowerPath[trimmed.toLowerCase()] || trimmed;
   }
 
   return trimmed;

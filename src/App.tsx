@@ -30,6 +30,34 @@ import {
 } from './types';
 
 const STORAGE_KEY = 'vuvisuals_cms_store_v2';
+const POSTER_MIGRATION_KEY = 'vuvisuals_poster_hero123_v1';
+
+function matchRequestedPoster(project: Project): string | null {
+  const normalizedTitle = (project.title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  const normalizedClient = (project.client || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  const combined = `${normalizedTitle} ${normalizedClient}`;
+
+  if (
+    normalizedTitle.includes('night craft') ||
+    normalizedTitle.includes('nightcraft') ||
+    (combined.includes('del') && combined.includes('night'))
+  ) {
+    return '/media/images/posters/Hero1.jpg';
+  }
+  if (normalizedTitle.includes('warehouse')) {
+    return '/media/images/posters/Hero2.jpg';
+  }
+  if (normalizedTitle.includes('spanish heat') || normalizedTitle.includes('spanish')) {
+    return '/media/images/posters/Hero3.jpg';
+  }
+  return null;
+}
 
 function loadStoredPortfolio(): PortfolioStoreData {
   try {
@@ -37,9 +65,46 @@ function loadStoredPortfolio(): PortfolioStoreData {
     if (!raw) return INITIAL_PORTFOLIO_DATA;
     const parsed = JSON.parse(raw) as Partial<PortfolioStoreData>;
     if (Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+      let projects = parsed.projects;
+      const alreadyMigrated = window.localStorage.getItem(POSTER_MIGRATION_KEY) === '1';
+
+      if (!alreadyMigrated) {
+        let changed = false;
+        projects = projects.map((project) => {
+          const matchedPoster = matchRequestedPoster(project);
+          if (matchedPoster && project.poster !== matchedPoster) {
+            changed = true;
+            return { ...project, poster: matchedPoster };
+          }
+          return project;
+        });
+
+        const updatedStore: PortfolioStoreData = {
+          version: parsed.version || 1,
+          projects,
+          heroReel:
+            Array.isArray(parsed.heroReel) && parsed.heroReel.length > 0
+              ? parsed.heroReel
+              : INITIAL_PORTFOLIO_DATA.heroReel,
+          externalMedia: Array.isArray(parsed.externalMedia)
+            ? parsed.externalMedia
+            : INITIAL_PORTFOLIO_DATA.externalMedia,
+        };
+
+        try {
+          if (changed) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedStore));
+          }
+          window.localStorage.setItem(POSTER_MIGRATION_KEY, '1');
+        } catch {
+          // Ignore storage write errors
+        }
+        return updatedStore;
+      }
+
       return {
         version: parsed.version || 1,
-        projects: parsed.projects,
+        projects,
         heroReel:
           Array.isArray(parsed.heroReel) && parsed.heroReel.length > 0
             ? parsed.heroReel
