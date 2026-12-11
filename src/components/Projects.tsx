@@ -188,12 +188,14 @@ export default function Projects({
                           : 'lg:col-span-7 aspect-[16/10]'
                       }`}
                     >
-                      <img
-                        src={project.poster}
-                        alt={project.title}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                      />
+                      {project.poster && (
+                        <img
+                          src={project.poster}
+                          alt={project.title}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        />
+                      )}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060606]/75 via-transparent to-transparent" />
                       <div className="absolute right-5 bottom-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F5F5] text-[#060606] transition-transform duration-300 group-hover:scale-105">
                         <Play className="h-4 w-4 fill-current ml-0.5" />
@@ -277,13 +279,15 @@ export default function Projects({
                       className={`relative w-full overflow-hidden rounded-lg bg-[#0D0D0D] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${layout.aspect}`}
                     >
                       {/* Natural-color poster thumbnail */}
-                      <img
-                        src={project.poster}
-                        alt={project.title}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-                      />
+                      {project.poster && (
+                        <img
+                          src={project.poster}
+                          alt={project.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                        />
+                      )}
 
                       {/* Measured legibility scrim */}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060606]/90 via-[#060606]/20 to-transparent" />

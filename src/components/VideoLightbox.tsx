@@ -71,7 +71,7 @@ export default function VideoLightbox({ videoUrl, posterUrl, videoType, onClose 
             : 'w-full max-w-5xl aspect-video'
         }`}
       >
-        {videoType === 'vimeo' ? (
+        {!videoUrl ? null : videoType === 'vimeo' ? (
           <iframe
             src={videoUrl}
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
@@ -83,7 +83,7 @@ export default function VideoLightbox({ videoUrl, posterUrl, videoType, onClose 
         ) : (
           <video
             src={videoUrl}
-            poster={posterUrl}
+            poster={posterUrl || undefined}
             controls
             autoPlay
             preload="metadata"

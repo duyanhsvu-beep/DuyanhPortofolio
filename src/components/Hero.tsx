@@ -50,12 +50,14 @@ function MediaPanelCanvas({ panel, mode, onOpenLinkedProject }: MediaPanelCanvas
       }`}
     >
       {/* Instant full-bleed cinema poster with slow organic drift */}
-      <img
-        src={panel.poster || ''}
-        alt={panel.credit}
-        referrerPolicy="no-referrer"
-        className={`h-full w-full object-cover will-change-transform ${motionClass}`}
-      />
+      {panel.poster && (
+        <img
+          src={panel.poster}
+          alt={panel.credit}
+          referrerPolicy="no-referrer"
+          className={`h-full w-full object-cover will-change-transform ${motionClass}`}
+        />
+      )}
 
       {/* Native HTML5 MP4 video layer (seamless fade-in once buffered) */}
       {canPlayMp4 && parsed.heroBackgroundEmbedUrl && (

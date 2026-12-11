@@ -846,23 +846,26 @@ export default function ProjectManagerModal({
                     <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                       {imageAssets.map((img) => {
                         const selected = form.poster === img.ref;
+                        const thumbSrc = resolveUrl(img.ref);
                         return (
                           <button
                             key={img.id}
                             type="button"
                             onClick={() => setForm({ ...form, poster: img.ref })}
                             title={img.name}
-                            className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-sm border transition-all cursor-pointer ${
+                            className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-sm border bg-[#060606] transition-all cursor-pointer ${
                               selected
                                 ? 'border-white ring-1 ring-white'
                                 : 'border-white/15 opacity-70 hover:opacity-100'
                             }`}
                           >
-                            <img
-                              src={resolveUrl(img.ref)}
-                              alt={img.name}
-                              className="h-full w-full object-cover"
-                            />
+                            {thumbSrc && (
+                              <img
+                                src={thumbSrc}
+                                alt={img.name}
+                                className="h-full w-full object-cover"
+                              />
+                            )}
                           </button>
                         );
                       })}
@@ -953,15 +956,19 @@ export default function ProjectManagerModal({
                 </div>
 
                 <div className="divide-y divide-white/10 border-t border-b border-white/10">
-                  {store.projects.map((project, index) => (
+                  {store.projects.map((project, index) => {
+                    const thumbSrc = resolveUrl(project.poster);
+                    return (
                     <div key={project.id} className="flex items-center gap-4 py-4">
                       <div className="h-14 w-14 shrink-0 overflow-hidden rounded-sm bg-[#060606] border border-white/10">
-                        <img
-                          src={resolveUrl(project.poster)}
-                          alt={project.title}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
+                        {thumbSrc && (
+                          <img
+                            src={thumbSrc}
+                            alt={project.title}
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover"
+                          />
+                        )}
                       </div>
 
                       <div className="min-w-0 flex-1">
@@ -1043,7 +1050,8 @@ export default function ProjectManagerModal({
                         </button>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -1426,12 +1434,16 @@ export default function ProjectManagerModal({
                         className="group rounded-sm bg-[#060606] border border-white/10 overflow-hidden flex flex-col"
                       >
                         <div className="relative aspect-[4/3] w-full bg-[#0D0D0D] overflow-hidden">
-                          {asset.kind === 'image' ? (
+                          {asset.kind === 'image' && resolved ? (
                             <img
                               src={resolved}
                               alt={asset.name}
                               className="h-full w-full object-cover"
                             />
+                          ) : asset.kind === 'image' ? (
+                            <div className="flex h-full items-center justify-center text-[#8A8A8A]">
+                              <ImageIcon className="h-5 w-5 text-white/40" />
+                            </div>
                           ) : isDirectPlayableVideo ? (
                             <video
                               src={resolved}

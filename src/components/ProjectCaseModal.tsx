@@ -152,7 +152,7 @@ export default function ProjectCaseModal({
               <video
                 key={parsedVideo.embedUrl}
                 src={parsedVideo.embedUrl}
-                poster={project.poster}
+                poster={project.poster || undefined}
                 controls
                 playsInline
                 preload="metadata"
@@ -209,12 +209,14 @@ export default function ProjectCaseModal({
                   isVertical ? 'w-full max-w-[360px] aspect-[9/16]' : 'w-full max-w-4xl aspect-video'
                 }`}
               >
-                <img
-                  src={project.poster}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
+                {project.poster && (
+                  <img
+                    src={project.poster}
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060606]/80 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-5 px-5 flex flex-col items-center gap-2">
                   <div className="inline-flex items-center gap-2 text-xs text-[#BFBFBF]">
