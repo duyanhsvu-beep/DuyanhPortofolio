@@ -2,82 +2,74 @@
   "version": 1,
   "projects": [
     {
-      "id": "ontkurkt-wijnfestival",
-      "title": "Wijnfestival Ontkurkt",
+      "id": "spanish-heat-0542",
+      "title": "Spanish Heat",
       "category": "Events",
-      "client": "Wijnfestival Ontkurkt",
-      "year": "2025",
-      "location": "Breda",
-      "description": "A vertical atmosphere film capturing the warmth, craft, and energy of Wijnfestival Ontkurkt.",
-      "fullDescription": "Shot and edited natively for vertical 9:16 framing. Combining intimate close-ups, organic camera movement, and nuanced color grading, this recap brings the sensory atmosphere of the festival straight to social platforms.",
-      "poster": "asset:Ontkurkt.jpg",
-      "videoUrl": "https://vimeo.com/1202827668/ed5974b8a6",
-      "watchUrl": "https://vimeo.com/1202827668/ed5974b8a6?share=copy&fl=sv&fe=ci",
-      "videoType": "vimeo",
-      "aspectRatio": "9:16",
-      "featuredInHero": true,
-      "heroDurationSec": 9,
-      "role": "Videographer, Editor & Colorist",
-      "deliverables": [
-        "9:16 Festival Aftermovie",
-        "Social Media Reels",
-        "Color Grading"
-      ],
-      "services": [
-        "Event videography",
-        "Social media content"
-      ]
-    },
-    {
-      "id": "een-nieuw-begin",
-      "title": "Een Nieuw Begin",
-      "category": "Brands",
-      "client": "VUVISUALS / Personal Film",
+      "client": "MitchDB",
       "year": "2026",
-      "location": "Breda",
-      "description": "A cinematic short documentary about focus, transition, and building a distinct creative identity.",
-      "fullDescription": "A personal film driven by light, shadow, and quiet rhythm. Framed with restraint and precision, Een Nieuw Begin captures the next chapter of working as an independent filmmaker and editor.",
-      "poster": "asset:EenNieuwBegin.png",
-      "videoUrl": "https://www.youtube.com/watch?v=Dnc5SRf_lG4",
-      "watchUrl": "https://www.youtube.com/watch?v=Dnc5SRf_lG4",
-      "videoType": "youtube",
+      "location": "Tilburg",
+      "description": "Event recaps for Spanish Heat",
+      "fullDescription": "Ongoing video coverage for Spanish Heat, creating event recaps that capture the atmosphere and key moments of each event.",
+      "poster": "/media/images/posters/Hero3.jpg",
+      "videoUrl": "/media/videos/hero/hero3.mp4",
+      "videoType": "mp4",
       "aspectRatio": "16:9",
       "featuredInHero": true,
       "heroDurationSec": 9,
-      "role": "Director, Camera & Editing",
+      "role": "Videographer & Editor",
       "deliverables": [
-        "4K Widescreen Short Film",
-        "Teaser Cuts",
-        "Sound Design"
+        "9:16 Social Reel",
+        "Aftermovie"
       ],
       "services": [
-        "Commercial video production"
+        "Events"
       ]
     },
     {
-      "id": "nightshift-warehouse-session",
-      "title": "Nightshift Live Session",
-      "category": "Artists",
-      "client": "DJ & Live Act Showcase",
-      "year": "2025",
-      "location": "Rotterdam",
-      "description": "Raw, high-energy 9:16 live coverage and backstage reels crafted for DJs and electronic artists.",
-      "fullDescription": "Built for artists and managements who want visuals ready immediately after a show. Tight beat-synced editing, atmospheric club lighting, and fast delivery tailored for Instagram Reels, TikTok, and press kits.",
-      "poster": "asset:artist_dj_stage_1797000261711.jpg",
-      "videoUrl": "",
-      "videoType": "poster",
-      "aspectRatio": "9:16",
+      "id": "warehouse-8475",
+      "title": "Warehouse",
+      "category": "Events",
+      "client": "Groovebox Events",
+      "year": "2026",
+      "location": "Vlissingen",
+      "description": "Social coverage and recap content for Warehouse",
+      "fullDescription": "Captured Warehouse as a social shooter, creating two event recaps and a series of short-form reels for social media.",
+      "poster": "/media/images/posters/Hero2.jpg",
+      "videoUrl": "/media/videos/hero/hero5.mp4",
+      "videoType": "mp4",
+      "aspectRatio": "16:9",
       "featuredInHero": true,
-      "heroDurationSec": 8,
-      "role": "Camera, Editing & Sound Sync",
+      "heroDurationSec": 9,
+      "role": "Videographer & Editor",
       "deliverables": [
-        "9:16 Artist Recap Reels",
-        "Live Set Highlights",
-        "Press Kit Clips"
+        "2 Event recaps",
+        "Social reels"
       ],
       "services": [
-        "Artist & DJ content",
-        "Social media content"
+        "Events"
+      ]
+    },
+    {
+      "id": "deezl-vs-nightcraft-live-9339",
+      "title": "DEEZL VS NIGHTCRAFT LIVE",
+      "category": "Events",
+      "client": "Rebellion",
+      "year": "2026",
+      "location": "Haaren",
+      "description": "Live highlights of Deezl vs Nightcraft on Rebellion’s Mainstage.",
+      "fullDescription": "A selection of live clips capturing Deezl vs Nightcraft performing on the Mainstage at Rebellion.",
+      "poster": "/media/images/posters/Hero1.jpg",
+      "videoUrl": "/media/videos/hero/hero1.mp4",
+      "videoType": "mp4",
+      "aspectRatio": "16:9",
+      "featuredInHero": true,
+      "heroDurationSec": 9,
+      "role": "Videographer & Editor",
+      "deliverables": [
+        "Live Clips"
+      ],
+      "services": [
+        "Events"
       ]
     },
     {
@@ -94,7 +86,7 @@
       "watchUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7209485825414213632/",
       "videoType": "linkedin",
       "aspectRatio": "16:9",
-      "featuredInHero": false,
+      "featuredInHero": true,
       "heroDurationSec": 8,
       "role": "Camera Operator & Lead Editor",
       "deliverables": [
@@ -106,144 +98,57 @@
         "Commercial video production",
         "Social media content"
       ]
-    },
-    {
-      "id": "twilight-stage-recap",
-      "title": "Twilight Stage Recap",
-      "category": "Events",
-      "client": "Outdoor Festival Production",
-      "year": "2025",
-      "location": "Tilburg",
-      "description": "From dusk to late-night climax: an atmospheric 9:16 aftermovie centered on crowd energy and stage scale.",
-      "fullDescription": "A fast-paced festival recap blending light design, crowd reactions, and backstage moments into one cohesive piece—built for next-edition announcements and partner recaps.",
-      "poster": "asset:event_festival_crowd_1797000262215.jpg",
-      "videoUrl": "",
-      "videoType": "poster",
-      "aspectRatio": "9:16",
-      "featuredInHero": true,
-      "heroDurationSec": 8,
-      "role": "Event Videographer & Editor",
-      "deliverables": [
-        "Same-Day Social Reels",
-        "9:16 Aftermovie",
-        "Sponsor Cutdowns"
-      ],
-      "services": [
-        "Event videography",
-        "Social media content"
-      ]
-    },
-    {
-      "id": "atelier-noord-brandfilm",
-      "title": "Atelier Noord",
-      "category": "Brands",
-      "client": "Atelier Noord",
-      "year": "2026",
-      "location": "Amsterdam",
-      "description": "Minimalist brand film highlighting architecture, craftsmanship, and restrained directional lighting.",
-      "fullDescription": "A calm, cinematic brand piece placing identity and craft at the center of the frame. Developed end-to-end from visual concept through cinematography, sound design, and final grade.",
-      "poster": "asset:brand_studio_campaign_1797000262691.jpg",
-      "videoUrl": "",
-      "videoType": "poster",
-      "aspectRatio": "16:9",
-      "featuredInHero": false,
-      "heroDurationSec": 8,
-      "role": "Concept, Cinematography & Editing",
-      "deliverables": [
-        "Hero Brand Film (16:9)",
-        "Social Cutdowns (9:16)",
-        "Color Grading"
-      ],
-      "services": [
-        "Commercial video production"
-      ]
     }
   ],
   "heroReel": [
     {
-      "id": "triptych-artist-event",
-      "layout": "triptych",
-      "credit": "Nightshift · Live & Studio",
-      "projectId": "nightshift-warehouse-session",
-      "durationMs": 8500,
-      "panels": [
-        {
-          "id": "panel-music-video",
-          "credit": "Studio Session",
-          "poster": "asset:hero_artist_musicvideo_1797001386555.jpg",
-          "projectId": "nightshift-warehouse-session",
-          "motionPreset": "drift-in"
-        },
-        {
-          "id": "panel-dj-live",
-          "credit": "Nightshift Live",
-          "projectId": "nightshift-warehouse-session",
-          "motionPreset": "drift-out"
-        },
-        {
-          "id": "panel-festival-crowd",
-          "credit": "Twilight Festival",
-          "projectId": "twilight-stage-recap",
-          "motionPreset": "pan-subtle"
-        }
-      ]
-    },
-    {
-      "id": "widescreen-mainstage",
+      "id": "hero-deezl-vs-nightcraft-live-9339-9339",
       "layout": "widescreen",
-      "credit": "Twilight Festival",
-      "projectId": "twilight-stage-recap",
-      "durationMs": 8000,
+      "credit": "Rebellion",
+      "projectId": "deezl-vs-nightcraft-live-9339",
+      "durationMs": 5000,
       "panels": [
         {
-          "id": "panel-wide-stage",
-          "credit": "Twilight Festival",
-          "poster": "asset:hero_event_wide_stage_1797001387495.jpg",
-          "projectId": "twilight-stage-recap",
-          "motionPreset": "drift-in"
+          "id": "p-w-1797015009339",
+          "credit": "DEEZL VS NIGHTCRAFT LIVE",
+          "projectId": "deezl-vs-nightcraft-live-9339",
+          "motionPreset": "drift-in",
+          "poster": "/media/images/posters/Hero2.jpg",
+          "videoUrl": "/media/videos/hero/hero1.mp4"
         }
       ]
     },
     {
-      "id": "triptych-ontkurkt",
-      "layout": "triptych",
-      "credit": "Wijnfestival Ontkurkt",
-      "projectId": "ontkurkt-wijnfestival",
-      "durationMs": 9000,
-      "panels": [
-        {
-          "id": "panel-ontkurkt-left",
-          "credit": "Festival Atmosphere",
-          "projectId": "twilight-stage-recap",
-          "motionPreset": "drift-out"
-        },
-        {
-          "id": "panel-ontkurkt-center",
-          "credit": "Wijnfestival Ontkurkt",
-          "projectId": "ontkurkt-wijnfestival",
-          "motionPreset": "drift-in"
-        },
-        {
-          "id": "panel-ontkurkt-right",
-          "credit": "Artist Visuals",
-          "poster": "asset:hero_artist_musicvideo_1797001386555.jpg",
-          "projectId": "nightshift-warehouse-session",
-          "motionPreset": "pan-subtle"
-        }
-      ]
-    },
-    {
-      "id": "widescreen-een-nieuw-begin",
+      "id": "hero-wide-60230",
       "layout": "widescreen",
-      "credit": "Een Nieuw Begin",
-      "projectId": "een-nieuw-begin",
-      "durationMs": 9000,
+      "credit": "Spanish Heat",
+      "projectId": "warehouse-8475",
+      "durationMs": 5000,
       "panels": [
         {
-          "id": "panel-een-nieuw-begin",
-          "credit": "Een Nieuw Begin",
-          "projectId": "een-nieuw-begin",
-          "motionPreset": "pan-subtle"
+          "id": "panel-1797015360230-w",
+          "credit": "Warehouse",
+          "projectId": "warehouse-8475",
+          "motionPreset": "drift-in",
+          "poster": "/media/images/posters/Hero2.jpg",
+          "videoUrl": "/media/videos/hero/hero5.mp4"
+        }
+      ]
+    },
+    {
+      "id": "hero-spanish-heat-0542-0542",
+      "layout": "widescreen",
+      "credit": "MitchDB",
+      "projectId": "spanish-heat-0542",
+      "durationMs": 5000,
+      "panels": [
+        {
+          "id": "p-w-1797015330542",
+          "credit": "Spanish Heat",
+          "projectId": "spanish-heat-0542",
+          "motionPreset": "drift-in",
+          "videoUrl": "/media/videos/hero/hero3.mp4",
+          "poster": "/media/images/posters/Hero3.jpg"
         }
       ]
     }
