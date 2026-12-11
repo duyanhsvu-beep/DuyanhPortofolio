@@ -10,7 +10,11 @@ import Footer from './components/Footer';
 import ProjectCaseModal from './components/ProjectCaseModal';
 import ProjectManagerModal from './components/ProjectManagerModal';
 import { INITIAL_PORTFOLIO_DATA } from './data/projects';
-import { getWorkspaceMediaAssets, resolveMediaRef } from './content/mediaRegistry';
+import {
+  fetchLivePublicMediaAssets,
+  getWorkspaceMediaAssets,
+  resolveMediaRef,
+} from './content/mediaRegistry';
 import {
   deleteLocalMediaFile,
   loadAllLocalMedia,
@@ -61,7 +65,24 @@ export default function App() {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
   const [managerEditProject, setManagerEditProject] = useState<Project | null>(null);
 
-  const workspaceMedia = useMemo(() => getWorkspaceMediaAssets(), []);
+  const [publicMedia, setPublicMedia] = useState<MediaAssetItem[] | undefined>(undefined);
+
+  const refreshPublicMedia = useCallback(async () => {
+    const latest = await fetchLivePublicMediaAssets();
+    setPublicMedia(latest);
+  }, []);
+
+  useEffect(() => {
+    void refreshPublicMedia();
+  }, [refreshPublicMedia]);
+
+  useEffect(() => {
+    if (isManagerOpen) {
+      void refreshPublicMedia();
+    }
+  }, [isManagerOpen, refreshPublicMedia]);
+
+  const workspaceMedia = useMemo(() => getWorkspaceMediaAssets(publicMedia), [publicMedia]);
 
   // Load locally dropped images/videos from IndexedDB on startup
   useEffect(() => {
@@ -326,6 +347,7 @@ export default function App() {
             onUpdateStore={handleUpdateStore}
             onUploadFiles={handleUploadFiles}
             onDeleteLocalMedia={handleDeleteLocalMedia}
+            onRefreshWorkspaceMedia={refreshPublicMedia}
             onResetDefaults={handleResetDefaults}
             onClose={() => {
               setIsManagerOpen(false);

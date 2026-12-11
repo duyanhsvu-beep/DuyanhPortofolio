@@ -1,9 +1,11 @@
+import publicMediaAssets from 'virtual:public-media';
 import { MediaAssetItem } from '../types';
 
 /**
  * Automatically discovers all images inside `src/assets/images/` via Vite.
- * Dropping a new image file into `src/assets/images/` makes it immediately
- * selectable in the Media Library without writing any import statements.
+ * Dropping a new image file into `src/assets/images/` or any image/video into
+ * `public/media/` makes it immediately selectable in the Media Library without
+ * writing any manual import statements.
  */
 const discoveredImages = import.meta.glob<string>(
   '../assets/images/*.{png,jpg,jpeg,webp,avif}',
@@ -44,10 +46,31 @@ export function resolveMediaRef(
 }
 
 /**
- * Lists all auto-discovered workspace images for the Media Library picker.
+ * Fetches the live `/public/media/` manifest (updated dynamically by Vite dev server
+ * and generated at build time), falling back cleanly to the bundled list.
  */
-export function getWorkspaceMediaAssets(): MediaAssetItem[] {
-  return Object.keys(workspaceAssetUrlByFilename)
+export async function fetchLivePublicMediaAssets(): Promise<MediaAssetItem[]> {
+  try {
+    const res = await fetch('/__public-media-manifest.json', { cache: 'no-store' });
+    if (!res.ok) return publicMediaAssets;
+    const data = await res.json();
+    if (Array.isArray(data)) {
+      return data as MediaAssetItem[];
+    }
+  } catch {
+    // Fallback cleanly to build-time scanned list
+  }
+  return publicMediaAssets;
+}
+
+/**
+ * Lists all auto-discovered workspace media (`public/media/**` + `src/assets/images/*`)
+ * for the Media Library, Project editor, and Hero Reel pickers.
+ */
+export function getWorkspaceMediaAssets(
+  discoveredPublicMedia: MediaAssetItem[] = publicMediaAssets
+): MediaAssetItem[] {
+  const bundledAssets: MediaAssetItem[] = Object.keys(workspaceAssetUrlByFilename)
     .sort()
     .map((filename) => {
       const lower = filename.toLowerCase();
@@ -62,4 +85,16 @@ export function getWorkspaceMediaAssets(): MediaAssetItem[] {
         source: 'workspace',
       };
     });
+
+  const seenRefs = new Set<string>();
+  const combined: MediaAssetItem[] = [];
+
+  for (const item of [...discoveredPublicMedia, ...bundledAssets]) {
+    if (!seenRefs.has(item.ref)) {
+      seenRefs.add(item.ref);
+      combined.push(item);
+    }
+  }
+
+  return combined;
 }

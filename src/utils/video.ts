@@ -17,10 +17,10 @@ export function parseVideoSource(rawUrl?: string, explicitType?: VideoType): Par
     return { type: 'poster', embedUrl: null, heroBackgroundEmbedUrl: null, directWatchUrl: null };
   }
 
-  // Direct MP4 / WebM / local video URL
+  // Direct MP4 / WebM / MOV / M4V / OGG local video URL
   if (
     explicitType === 'mp4' ||
-    /\.(mp4|webm|mov)(\?.*)?$/i.test(url) ||
+    /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url) ||
     url.startsWith('blob:') ||
     url.startsWith('data:video')
   ) {

@@ -17,6 +17,7 @@ import {
   Maximize2,
   Link as LinkIcon,
   FolderOpen,
+  RefreshCw,
 } from 'lucide-react';
 import {
   HeroScene,
@@ -41,6 +42,7 @@ interface ProjectManagerModalProps {
   onUpdateStore: (nextStore: PortfolioStoreData) => void;
   onUploadFiles: (files: FileList | File[], placement: MediaPlacement) => Promise<MediaAssetItem[]>;
   onDeleteLocalMedia: (id: string) => Promise<void>;
+  onRefreshWorkspaceMedia?: () => Promise<void>;
   onResetDefaults: () => void;
   onClose: () => void;
 }
@@ -109,6 +111,7 @@ export default function ProjectManagerModal({
   onUpdateStore,
   onUploadFiles,
   onDeleteLocalMedia,
+  onRefreshWorkspaceMedia,
   onResetDefaults,
   onClose,
 }: ProjectManagerModalProps) {
@@ -1390,14 +1393,33 @@ export default function ProjectManagerModal({
                       </button>
                     ))}
                   </div>
-                  <span className="text-xs text-[#8A8A8A] font-mono-tabular">
-                    {filteredMedia.length} items
-                  </span>
+                  <div className="flex items-center gap-3">
+                    {onRefreshWorkspaceMedia && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await onRefreshWorkspaceMedia();
+                          flashStatus('Refreshed media library from /public/media/');
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs text-[#BFBFBF] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className="h-3 w-3" />
+                        <span>Refresh</span>
+                      </button>
+                    )}
+                    <span className="text-xs text-[#8A8A8A] font-mono-tabular">
+                      {filteredMedia.length} items
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {filteredMedia.map((asset) => {
                     const resolved = resolveUrl(asset.ref);
+                    const isDirectPlayableVideo =
+                      asset.kind === 'video' &&
+                      Boolean(resolved) &&
+                      (asset.source === 'uploaded' || parseVideoSource(resolved).type === 'mp4');
                     return (
                       <div
                         key={asset.id}
@@ -1410,7 +1432,7 @@ export default function ProjectManagerModal({
                               alt={asset.name}
                               className="h-full w-full object-cover"
                             />
-                          ) : asset.source === 'uploaded' && resolved ? (
+                          ) : isDirectPlayableVideo ? (
                             <video
                               src={resolved}
                               muted
