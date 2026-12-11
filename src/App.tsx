@@ -1,104 +1,336 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { AnimatePresence } from 'motion/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Projects, { PortfolioFilter } from './components/Projects';
+import Services from './components/Services';
 import About from './components/About';
-import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import VideoLightbox from './components/VideoLightbox';
-import { Project } from './types';
+import ProjectCaseModal from './components/ProjectCaseModal';
+import ProjectManagerModal from './components/ProjectManagerModal';
+import { INITIAL_PORTFOLIO_DATA } from './data/projects';
+import { getWorkspaceMediaAssets, resolveMediaRef } from './content/mediaRegistry';
+import {
+  deleteLocalMediaFile,
+  loadAllLocalMedia,
+  saveLocalMediaFile,
+} from './utils/mediaStore';
+import {
+  HeroScene,
+  MediaAssetItem,
+  MediaPlacement,
+  PortfolioStoreData,
+  Project,
+  ProjectCategory,
+} from './types';
+
+const STORAGE_KEY = 'vuvisuals_cms_store_v2';
+
+function loadStoredPortfolio(): PortfolioStoreData {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return INITIAL_PORTFOLIO_DATA;
+    const parsed = JSON.parse(raw) as Partial<PortfolioStoreData>;
+    if (Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+      return {
+        version: parsed.version || 1,
+        projects: parsed.projects,
+        heroReel:
+          Array.isArray(parsed.heroReel) && parsed.heroReel.length > 0
+            ? parsed.heroReel
+            : INITIAL_PORTFOLIO_DATA.heroReel,
+        externalMedia: Array.isArray(parsed.externalMedia)
+          ? parsed.externalMedia
+          : INITIAL_PORTFOLIO_DATA.externalMedia,
+      };
+    }
+  } catch {
+    // Fallback cleanly to centralized portfolio.json
+  }
+  return INITIAL_PORTFOLIO_DATA;
+}
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>("hero");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [store, setStore] = useState<PortfolioStoreData>(loadStoredPortfolio);
+  const [localMedia, setLocalMedia] = useState<MediaAssetItem[]>([]);
+  const [localObjectUrls, setLocalObjectUrls] = useState<Record<string, string>>({});
+  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [activeCategory, setActiveCategory] = useState<PortfolioFilter>('All');
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [isManagerOpen, setIsManagerOpen] = useState(false);
+  const [managerEditProject, setManagerEditProject] = useState<Project | null>(null);
 
-  // Dynamic intersection observer to coordinate active nav highlight on scroll
+  const workspaceMedia = useMemo(() => getWorkspaceMediaAssets(), []);
+
+  // Load locally dropped images/videos from IndexedDB on startup
   useEffect(() => {
-    const sections = ["hero", "projects", "about", "contact"];
-    const scrollObserver = () => {
-      const scrollPosition = window.scrollY + 250; // offset benchmark for natural section trigger
+    let active = true;
+    const urlsToRevoke: string[] = [];
 
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
+    loadAllLocalMedia().then(({ items, objectUrls }) => {
+      if (!active) {
+        Object.values(objectUrls).forEach((u) => URL.revokeObjectURL(u));
+        return;
+      }
+      urlsToRevoke.push(...Object.values(objectUrls));
+      setLocalMedia(items);
+      setLocalObjectUrls(objectUrls);
+    });
+
+    return () => {
+      active = false;
+      urlsToRevoke.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
+
+  const resolveUrl = useCallback(
+    (ref?: string) => resolveMediaRef(ref, localObjectUrls),
+    [localObjectUrls]
+  );
+
+  // Resolve all projects' media references into browser-ready URLs
+  const resolvedProjects = useMemo<Project[]>(() => {
+    return store.projects.map((p) => ({
+      ...p,
+      poster: resolveUrl(p.poster),
+      videoUrl: resolveUrl(p.videoUrl),
+    }));
+  }, [store.projects, resolveUrl]);
+
+  // Resolve Hero Reel scenes (inheriting poster/video from linked project when not overridden)
+  const resolvedHeroScenes = useMemo<HeroScene[]>(() => {
+    const projectMap = new Map<string, Project>(
+      store.projects.map((p): [string, Project] => [p.id, p])
+    );
+    return store.heroReel.map((scene) => ({
+      ...scene,
+      panels: scene.panels.map((panel) => {
+        const linked = panel.projectId ? projectMap.get(panel.projectId) : undefined;
+        const rawPoster = panel.poster || linked?.poster || store.projects[0]?.poster || '';
+        const rawVideo =
+          panel.videoUrl !== undefined ? panel.videoUrl : linked?.videoUrl || '';
+        return {
+          ...panel,
+          poster: resolveUrl(rawPoster),
+          videoUrl: resolveUrl(rawVideo),
+        };
+      }),
+    }));
+  }, [store.heroReel, store.projects, resolveUrl]);
+
+  const selectedProject =
+    resolvedProjects.find((p) => p.id === selectedProjectId) || null;
+
+  const handleUpdateStore = useCallback((nextStore: PortfolioStoreData) => {
+    setStore(nextStore);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextStore));
+    } catch {
+      // Storage full or restricted — live state continues smoothly
+    }
+  }, []);
+
+  const handleUploadFiles = useCallback(
+    async (files: FileList | File[], placement: MediaPlacement): Promise<MediaAssetItem[]> => {
+      const fileArray = Array.from(files);
+      const uploadedItems: MediaAssetItem[] = [];
+      const newUrls: Record<string, string> = {};
+
+      for (const file of fileArray) {
+        const { item, objectUrl } = await saveLocalMediaFile(file, placement);
+        uploadedItems.push(item);
+        newUrls[item.id] = objectUrl;
+      }
+
+      if (uploadedItems.length > 0) {
+        setLocalMedia((prev) => [...uploadedItems, ...prev]);
+        setLocalObjectUrls((prev) => ({ ...prev, ...newUrls }));
+      }
+      return uploadedItems;
+    },
+    []
+  );
+
+  const handleDeleteLocalMedia = useCallback(async (id: string) => {
+    await deleteLocalMediaFile(id);
+    setLocalMedia((prev) => prev.filter((item) => item.id !== id));
+    setLocalObjectUrls((prev) => {
+      const next = { ...prev };
+      if (next[id]) {
+        URL.revokeObjectURL(next[id]);
+        delete next[id];
+      }
+      return next;
+    });
+  }, []);
+
+  const handleResetDefaults = useCallback(() => {
+    setStore(INITIAL_PORTFOLIO_DATA);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  // Support shareable hash URLs for individual project cases (#project/<id>)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const match = window.location.hash.match(/^#project\/(.+)$/);
+      if (match) {
+        const targetId = decodeURIComponent(match[1]);
+        setSelectedProjectId(targetId);
+      } else {
+        setSelectedProjectId(null);
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const openProjectCase = useCallback((project: Project) => {
+    setSelectedProjectId(project.id);
+    if (window.location.hash !== `#project/${project.id}`) {
+      window.history.replaceState(null, '', `#project/${project.id}`);
+    }
+  }, []);
+
+  const closeProjectCase = useCallback(() => {
+    setSelectedProjectId(null);
+    if (window.location.hash.startsWith('#project/')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  // Scroll spy for active nav section
+  useEffect(() => {
+    const sections = ['hero', 'portfolio', 'services', 'about', 'contact'];
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 220;
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
+            setActiveSection(id);
             break;
           }
         }
       }
     };
-
-    window.addEventListener('scroll', scrollObserver);
-    // Initial call
-    scrollObserver();
-
-    return () => window.removeEventListener('scroll', scrollObserver);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSelectProject = (project: Project) => {
-    if (project.id === 'een-nieuw-begin') {
-      window.open('https://www.youtube.com/watch?v=Dnc5SRf_lG4', '_blank', 'noopener,noreferrer');
-    } else if (project.id === 'heroes-only') {
-      window.open('https://www.linkedin.com/feed/update/urn:li:ugcPost:7209485825414213632/', '_blank', 'noopener,noreferrer');
-    } else if (project.id === 'ontkurkt') {
-      window.open('https://vimeo.com/1202827668/ed5974b8a6?share=copy&fl=sv&fe=ci', '_blank', 'noopener,noreferrer');
-    }
-  };
-
-  const handleHeaderNavigate = (id: string) => {
-    if (id === 'hero') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+  const handleNavigate = useCallback(
+    (id: string) => {
+      if (selectedProjectId) {
+        closeProjectCase();
       }
+      if (id === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    [selectedProjectId, closeProjectCase]
+  );
+
+  const handleSelectServiceCategory = useCallback((category: ProjectCategory) => {
+    setActiveCategory(category);
+    const el = document.getElementById('portfolio');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
+
+  const handleInquireService = useCallback(() => {
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const openManager = useCallback(
+    (projectToEdit?: Project) => {
+      setSelectedProjectId(null);
+      // Pass raw un-resolved project from store so references stay canonical (asset:, local:, etc.)
+      const rawProject = projectToEdit
+        ? store.projects.find((p) => p.id === projectToEdit.id) || null
+        : null;
+      setManagerEditProject(rawProject);
+      setIsManagerOpen(true);
+    },
+    [store.projects]
+  );
 
   return (
-    <div className="relative min-h-screen w-full bg-black text-white font-sans overflow-x-hidden selection:bg-white selection:text-black">
-      {/* Absolute high-end paper grain ambient overlay */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-50 opacity-[0.015] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.15),rgba(0,0,0,0.9))] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
-        }}
-      />
+    <div className="relative min-h-screen w-full bg-[#060606] text-[#F5F5F5] font-sans overflow-x-hidden">
+      <Header activeSection={activeSection} onNavigate={handleNavigate} />
 
-      {/* Transparent Sticky Navigation Header */}
-      <Header activeSection={activeSection} onNavigate={handleHeaderNavigate} />
-
-      {/* Full-Screen Main Pages */}
       <main className="relative flex flex-col w-full">
-        {/* Hero Section */}
-        <Hero />
+        <Hero
+          projects={resolvedProjects}
+          scenes={resolvedHeroScenes}
+          onSelectProject={openProjectCase}
+          onExplorePortfolio={() => handleNavigate('portfolio')}
+        />
 
-        {/* Projects (Mijn projecten) Section */}
-        <Projects onSelectProject={handleSelectProject} />
+        <Projects
+          projects={resolvedProjects}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          onSelectProject={openProjectCase}
+          onOpenManager={() => openManager()}
+        />
 
-        {/* About (Over mij) Section */}
+        <Services
+          onSelectCategory={handleSelectServiceCategory}
+          onInquireService={handleInquireService}
+        />
+
         <About />
 
-        {/* Contact (Contact) Section */}
         <Contact />
       </main>
 
-      {/* Footer Baseline metadata panel */}
-      <Footer />
+      <Footer onOpenManager={() => openManager()} />
 
-      {/* Lightbox video modal for Ontkurkt */}
       <AnimatePresence>
-        {selectedProject && selectedProject.videoUrl && (
-          <VideoLightbox
-            videoUrl={selectedProject.videoUrl}
-            posterUrl={selectedProject.image}
-            videoType={selectedProject.videoType}
-            onClose={() => setSelectedProject(null)}
+        {selectedProject && (
+          <ProjectCaseModal
+            project={selectedProject}
+            allProjects={resolvedProjects}
+            onClose={closeProjectCase}
+            onSelectProject={openProjectCase}
+            onEditProject={(p) => openManager(p)}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {isManagerOpen && (
+          <ProjectManagerModal
+            store={store}
+            workspaceMedia={workspaceMedia}
+            localMedia={localMedia}
+            resolveUrl={resolveUrl}
+            initialEditProject={managerEditProject}
+            onUpdateStore={handleUpdateStore}
+            onUploadFiles={handleUploadFiles}
+            onDeleteLocalMedia={handleDeleteLocalMedia}
+            onResetDefaults={handleResetDefaults}
+            onClose={() => {
+              setIsManagerOpen(false);
+              setManagerEditProject(null);
+            }}
           />
         )}
       </AnimatePresence>

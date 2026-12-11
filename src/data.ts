@@ -1,142 +1,70 @@
-import { Project, ServiceDetail, Experience, SkillGroup } from './types';
-import eenNieuwBeginImg from './assets/images/EenNieuwBegin.png';
-import ontkurktImg from './assets/images/Ontkurkt.jpg';
-import heroesOnlyImg from './assets/images/HeroesOnly.png';
-// @ts-ignore
-import finalVideo from './assets/images/FINAL.mp4';
+import { ServiceOffering } from './types';
+export { INITIAL_PROJECTS } from './data/projects';
 
-export const HERO_TEXT = {
-  name: "Duyanh",
-  title: "Freelance Videographer & Editor",
-  subtitle: "Samenbrengen van verhalen in licht, frame en montage.",
-  tagline: "Gespecialiseerd in high-end sfeerverslagen, brand films en cinematische montage met een sterke visuele identiteit.",
-  location: "Breda, NL",
-  coordinates: "51.5719° N, 4.7683° E"
+export const BRAND = {
+  name: 'VUVISUALS',
+  founder: 'Duy Anh',
+  role: 'Freelance Videographer & Editor',
+  location: 'Breda, Netherlands',
+  availability: 'Available worldwide',
+  statement:
+    'Cinematic video production and editing for events, artists, and brands.',
 };
 
-export const PROJECTS: Project[] = [
+export const SERVICES: ServiceOffering[] = [
   {
-    id: "een-nieuw-begin",
-    title: "Een Nieuw Begin",
-    category: "VIDEOGRAFIE",
-    description: "Een cinematische documentaire die de transitie naar een vernieuwde, pure creatieve studio-omgeving belicht.",
-    fullDescription: "Dit filmwerk documenteert de evolutie van een creatieve workspace. Gefilmd met extreme precisie en een passie voor schaduw en natuurlijk invallend licht, vertelt 'Een Nieuw Begin' het verhaal van de rust en ruimtelijkheid die nodig zijn om authentiek werk te produceren. Het is de ultieme expressie van onze minimalistische filosofie.",
-    year: "2026",
-    services: ["Art Direction", "Cinematography", "Visual Editing"],
-    client: "Duyanh Vu",
-    image: eenNieuwBeginImg,
-    role: "Director of Photography",
-    deliverables: ["4K Cinematic Master", "Social Trailer Campaign", "Visual Stills Gallery"],
-    gallery: [eenNieuwBeginImg],
-    link: "https://duyanh.design/een-nieuw-begin",
-    videoUrl: "https://www.youtube.com/embed/Dnc5SRf_lG4?si=2Z0lxz1nux6Z78VZ",
-    videoType: "youtube"
+    id: 'event-videography',
+    index: '01',
+    title: 'Event videography',
+    subtitle: 'Festivals, nightlife & live productions',
+    description:
+      'From early setup to peak energy on the dance floor. Capturing atmosphere, crowds, and detail in sharp aftermovies and fast-turnaround recaps built to land while the moment is still alive.',
+    deliverables: ['Aftermovies (9:16 & 16:9)', 'Same-day & next-day reels', 'Backstage & atmosphere coverage'],
+    relatedCategory: 'Events',
   },
   {
-    id: "ontkurkt",
-    title: "Ontkurkt",
-    category: "VIDEOGRAFIE",
-    description: "Een intieme, verticale sfeervideo van Wijnfestival Ontkurkt, ontworpen voor mobiele platformen en high-end sfeerverslaggeving.",
-    fullDescription: "Ontkurkt brengt de zintuiglijke ervaring van een exclusief wijnfestival in beeld. Specifiek gecureerd voor een verticaal mobiel frame, legt deze video de nadruk op fijne interacties, ambachtelijke branding op hout en de levendige, warme sfeer van bijeenkomsten. De close-ups en macro-frames creëren een tastbare ervaring.",
-    year: "2025",
-    services: ["Vertical Video", "Dynamic Color Grading", "Macro Cinematography"],
-    client: "Wijnfestival Ontkurkt",
-    image: ontkurktImg,
-    role: "Cinematographer & Colorist",
-    deliverables: ["Vertical 9:16 Social Masters", "Festival Recap Cut", "Color Grading Project"],
-    gallery: [ontkurktImg],
-    link: "https://vimeo.com/1202827668/ed5974b8a6?share=copy&fl=sv&fe=ci",
-    videoUrl: "https://vimeo.com/1202827668/ed5974b8a6?share=copy&fl=sv&fe=ci",
-    videoType: "vimeo"
+    id: 'artist-dj-content',
+    index: '02',
+    title: 'Artist & DJ content',
+    subtitle: 'Live sets, tour visuals & press kits',
+    description:
+      'Visuals crafted to hit as hard as the music itself. Cut rhythmically to the track with a raw yet refined cinematic look for DJs, performers, and management teams.',
+    deliverables: ['Vertical live-set highlights', 'Tour & show recaps', 'Press kit & release teasers'],
+    relatedCategory: 'Artists',
   },
   {
-    id: "heroes-only",
-    title: "Heroes Only",
-    category: "VIDEOGRAFIE",
-    description: "Een asymmetrisch, strak geënsceneerd debatconcept in een rauwe, industriële kantooromgeving.",
-    fullDescription: "Gefilmd voor 'Heroes Only', combineert deze sfeer- en debatproductie hoogvlakte belichting met scherpe personage-focus. De asymmetrische compositie weerspiegelt de meningsverschillen en dynamiek aan tafel, terwijl de minimalistische kleurstelling zorgt dat de fysieke expressie en het narratief volledig de boventoon voeren.",
-    year: "2025",
-    services: ["Multi-Cam Production", "Lighting Design", "Interview Curation"],
-    client: "Heroes Only",
-    image: heroesOnlyImg,
-    role: "Lead Editor & Camera Operator",
-    deliverables: ["Full Interview Episodes", "Teaser Cuts", "B-Roll Portfolio Reel"],
-    gallery: [heroesOnlyImg],
-    link: "https://duyanh.design/heroes-only",
-    videoUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7209485825414213632?collapsed=1",
-    videoType: "linkedin"
-  },
-];
-
-export const SERVICES: ServiceDetail[] = [
-  {
-    id: "photography",
-    title: "High-End Fotografie",
-    description: "Het vangen van het onzichtbare door middel van doordachte composities, natuurlijk licht, en diepe contrasten. Gespecialiseerd in architectuur, straatbeeld en editoriale portretten.",
-    tools: ["Sony A7RV", "Prime Lenses (35mm, 50mm, 85mm)", "Adobe Lightroom Classic", "Capture One"],
-    tag: "STILLNESS"
+    id: 'commercial-video',
+    index: '03',
+    title: 'Commercial video production',
+    subtitle: 'Brand films, campaigns & visual stories',
+    description:
+      'Purpose-driven brand films and campaigns where authenticity meets cinematography. From concept and production to sound design and color grading, tailored to your brand identity.',
+    deliverables: ['Brand & campaign films', 'Interview & editorial series', 'Product & launch visuals'],
+    relatedCategory: 'Brands',
   },
   {
-    id: "videography",
-    title: "Cinematische Videografie",
-    description: "Verhalen vertellen met ritme, beweging en klank. Vanaf het initiële storyboard tot en met de uiteindelijke color grading, gefocust op pure beeldkracht en meeslepende narratieven.",
-    tools: ["Sony FX3", "Anamorphic Lenses", "DaVinci Resolve Studio", "Adobe Premiere Pro"],
-    tag: "MOTION"
+    id: 'social-media-content',
+    index: '04',
+    title: 'Social media content',
+    subtitle: 'Native 9:16 storytelling built for retention',
+    description:
+      'Vertical films designed for the way audiences watch today. No generic templates—just concise cinematic stories with strong pacing, sharp framing, and a consistent visual signature.',
+    deliverables: ['Instagram Reels & TikTok series', 'Short-form campaign packages', 'Editing & color grading'],
+    relatedCategory: 'Events',
   },
-  {
-    id: "webdesign",
-    title: "Minimalistisch Webdesign",
-    description: "Websites die ademen. De perfecte synthese tussen esthetiek en techniek. Altijd asymmetrisch gebalanceerd, snel ladend, en voorzien van geraffineerde micro-interacties.",
-    tools: ["Figma Design", "React", "Tailwind CSS", "Motion / Framer Motion", "Vite"],
-    tag: "STRUCTURE"
-  }
-];
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    category: "ONTWERP & CONCEPT",
-    skills: ["Art Direction", "UI/UX Design", "Wireframing", "Branding", "Visual Storytelling", "Cinematografie"]
-  },
-  {
-    category: "SOFTWARE & TOOLS",
-    skills: ["Figma", "Adobe Lightroom", "Adobe Premiere Pro", "DaVinci Resolve", "Photoshop", "After Effects"]
-  },
-  {
-    category: "TECHNOLOGIE",
-    skills: ["HTML5 / CSS3", "Tailwind CSS Layouts", "JavaScript (ES6+)", "TypeScript Modules", "React JS", "Motion Frame Animations"]
-  }
-];
-
-export const EXPERIENCES: Experience[] = [
-  {
-    period: "2023 - HEDEN",
-    role: "Freelance Creative Designer & Visual Artist",
-    company: "Duyanh Design",
-    description: "Ontwerpen van premium digitale producten, editorial fotoshoots en cinematic video-edits voor geselecteerde creatieve studio's en merken."
-  },
-  {
-    period: "2021 - 2023",
-    role: "Digital Designer & Cinematographer",
-    company: "Aura Creative Studio",
-    description: "Verantwoordelijk voor high-fidelity UI designs en de productie van video-campagnes. Samengewerkt met toonaangevende architectencollectieven."
-  },
-  {
-    period: "2019 - 2021",
-    role: "Junior Interactive Designer",
-    company: "Pulse Digital Agency",
-    description: "Opzetten van UI component bibliotheken en productfotografie voor e-commerce merken met focus op strakke esthetiek."
-  }
 ];
 
 export const BIOGRAPHY = {
-  text1: "Ik ben een freelance videographer en editor met een passie voor het vertellen van verhalen door beeld. Wat begon met een camera en nieuwsgierigheid groeide uit tot een drang om momenten vast te leggen die mensen raken en bijblijven.",
-  text2: "Reizen speelt daarin een grote rol. Nieuwe plekken, verschillende culturen en onverwachte ontmoetingen inspireren mij voortdurend en beïnvloeden de manier waarop ik naar verhalen kijk. Of ik nu door de bergen van Canada trek, een documentaire maak of een evenement film, ik ben altijd op zoek naar echte momenten en authentieke emoties.",
-  text3: "Naast reizen werk ik graag op evenementen, festivals en live producties. De energie van een evenement, de mensen achter de schermen en de uitdaging om unieke momenten vast te leggen maken ieder project anders. Van concept tot edit focus ik op beelden die niet alleen mooi zijn, maar ook een verhaal vertellen.",
+  lead: 'I am a freelance videographer and editor with a passion for telling stories through moving image. What started with a camera and curiosity grew into a drive to capture moments that move people and stay with them.',
+  paragraph1:
+    'Travel plays a major role in my work. New places, different cultures, and unexpected encounters constantly inspire me and shape the way I look at storytelling. Whether trekking through the mountains of Canada, shooting a documentary, or filming a live event, I am always looking for real moments and authentic emotion.',
+  paragraph2:
+    'Beyond travel, I thrive on events, festivals, and live productions. The energy of a crowd, the people behind the scenes, and the challenge of capturing unrepeatable moments make every project unique. From concept to final cut, I focus on visuals that do more than look good—they tell a story.',
+  closing: 'My goal is simple: to make films that make people feel something.',
 };
 
 export const CONTACT_LINKS = {
-  email: "duyanhvu@hotmail.nl",
-  instagram: "https://www.instagram.com/vusuals_/$0",
-  linkedin: "www.linkedin.com/in/duyanhvuu",
-
+  email: 'duyanhvu@hotmail.nl',
+  instagram: 'https://www.instagram.com/vusuals_/',
+  instagramHandle: '@vusuals_',
 };

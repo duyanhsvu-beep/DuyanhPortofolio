@@ -1,37 +1,46 @@
 import { ArrowUp } from 'lucide-react';
+import { BRAND } from '../data';
 
-export default function Footer() {
+interface FooterProps {
+  onOpenManager: () => void;
+}
+
+export default function Footer({ onOpenManager }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="w-full bg-[#030303] border-t border-white/5 py-12 px-6 md:px-12 lg:px-24 text-xs font-mono text-[#8c8c8c]">
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between space-y-6 sm:space-y-0">
-        
-        {/* Left item */}
-        <div className="flex flex-col text-center sm:text-left">
-          <span className="text-white text-[10px] uppercase tracking-wider">DUYANH &copy; 2026</span>
-        </div>
-
-        {/* Center item */}
-        <div className="text-center">
-          <span className="text-[#8c8c8c] text-[10px] tracking-wider">
-            BREDA, NEDERLAND
+    <footer className="w-full bg-[#060606] border-t border-white/10 py-10 px-6 md:px-12 text-xs text-[#8A8A8A]">
+      <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-2.5 text-center sm:text-left">
+          <span className="font-display font-semibold tracking-[0.18em] text-[#F5F5F5]">
+            {BRAND.name}
           </span>
+          <span aria-hidden="true">·</span>
+          <span>&copy; 2026 {BRAND.founder}</span>
         </div>
 
-        {/* Right item */}
-        <div>
+        <div className="flex items-center gap-4">
+          <span>{BRAND.location}</span>
+          <span aria-hidden="true">·</span>
           <button
-            onClick={scrollToTop}
-            className="group flex items-center space-x-2 border border-white/10 hover:border-white hover:text-white rounded-full py-2 px-4 text-white transition-all duration-300 focus:outline-none cursor-pointer"
-            id="back-to-top-btn"
+            type="button"
+            onClick={onOpenManager}
+            className="text-[#8A8A8A] hover:text-white transition-colors cursor-pointer"
           >
-            <span className="text-[9px] tracking-widest uppercase">TERUG NAAR BOVEN</span>
-            <ArrowUp className="h-3.5 w-3.5 text-white/60 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            Manage projects
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="group inline-flex items-center gap-2 text-[#BFBFBF] hover:text-white transition-colors cursor-pointer"
+        >
+          <span>Back to top</span>
+          <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+        </button>
       </div>
     </footer>
   );

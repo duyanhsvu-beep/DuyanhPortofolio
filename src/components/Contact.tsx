@@ -1,87 +1,60 @@
 import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 import { CONTACT_LINKS } from '../data';
 
 export default function Contact() {
   return (
-    <section 
-      className="relative w-full overflow-hidden bg-black border-t border-white/5 py-36 px-6 md:px-12 lg:px-24 flex flex-col items-center justify-center text-center"
+    <section
       id="contact"
+      className="relative w-full overflow-hidden bg-[#060606] border-t border-white/10 py-24 md:py-36 px-6 md:px-12"
     >
-      <div className="mx-auto max-w-4xl flex flex-col items-center">
-        {/* Strong Title */}
-        <motion.h2 
-          initial={{ opacity: 0, y: 15 }}
+      <div className="mx-auto max-w-[1440px]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase text-white leading-tight max-w-3xl"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end"
         >
-          LET'S CREATE SOMETHING TOGETHER.
-        </motion.h2>
+          {/* Left Column: Minimal Editorial Heading */}
+          <div className="lg:col-span-7 space-y-4">
+            <span className="block text-xs font-medium text-[#8A8A8A]">
+              Contact
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold tracking-tight text-[#F5F5F5] leading-[1.05] text-balance max-w-2xl">
+              Let&apos;s create something that lasts.
+            </h2>
+          </div>
 
-        {/* Short info text line */}
-        <motion.p 
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 0.7, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="font-sans text-sm sm:text-base text-[#bebebe] font-light leading-relaxed max-w-md mt-6"
-        >
-          Heb je een project, een idee of wil je de mogelijkheden bespreken? Neem contact met mij op.
-        </motion.p>
-
-        {/* Gorgeous Minimalist Monochrome Action Button */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mt-10"
-        >
-          <a
-            href={`mailto:${CONTACT_LINKS.email}`}
-            className="inline-flex items-center justify-center bg-white text-black font-mono text-[11px] tracking-[0.2em] font-bold uppercase rounded-full px-8 py-4 transition-all duration-300 hover:bg-neutral-200 hover:scale-[1.02] cursor-pointer"
-            id="contact-email-cta-btn"
-          >
-            GET IN TOUCH / MAIL MIJ
-          </a>
-        </motion.div>
-
-        {/* Secondary Contact Info & Socials */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="mt-20 pt-10 border-t border-white/5 w-full max-w-xl flex flex-col items-center space-y-6"
-        >
-          <a 
-            href={`mailto:${CONTACT_LINKS.email}`}
-            className="font-display text-lg text-[#bebebe] hover:text-white transition-colors duration-300 font-medium"
-          >
-            {CONTACT_LINKS.email}
-          </a>
-
-          {/* Social Links text lineup */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] font-mono text-neutral-500 uppercase tracking-widest">
-            <a 
-              href={CONTACT_LINKS.instagram} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="hover:text-white transition-colors duration-300"
+          {/* Right Column: Minimal Clickable Email & Instagram */}
+          <div className="lg:col-span-5 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
+            <a
+              href={`mailto:${CONTACT_LINKS.email}`}
+              className="group flex items-center justify-between py-6 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              INSTAGRAM
+              <div>
+                <span className="block text-xs text-[#8A8A8A] mb-1">Email</span>
+                <span className="font-display text-xl sm:text-2xl font-medium text-[#F5F5F5] group-hover:text-white transition-colors">
+                  {CONTACT_LINKS.email}
+                </span>
+              </div>
+              <ArrowUpRight className="h-5 w-5 text-[#8A8A8A] group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
             </a>
-            <span className="text-neutral-800 font-sans">&bull;</span>
-            <a 
-              href={CONTACT_LINKS.linkedin} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="hover:text-white transition-colors duration-300"
+
+            <a
+              href={CONTACT_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between py-6 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              LINKEDIN
+              <div>
+                <span className="block text-xs text-[#8A8A8A] mb-1">Instagram</span>
+                <span className="font-display text-xl sm:text-2xl font-medium text-[#F5F5F5] group-hover:text-white transition-colors">
+                  {CONTACT_LINKS.instagramHandle}
+                </span>
+              </div>
+              <ArrowUpRight className="h-5 w-5 text-[#8A8A8A] group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
             </a>
-            <span className="text-neutral-800 font-sans">&bull;</span>
           </div>
         </motion.div>
       </div>
