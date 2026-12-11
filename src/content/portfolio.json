@@ -2,23 +2,24 @@
   "version": 1,
   "projects": [
     {
-      "id": "deezl-vs-nightcraft-live-9339",
-      "title": "DEEZL VS NIGHTCRAFT LIVE",
+      "id": "spanish-heat-0542",
+      "title": "Spanish Heat",
       "category": "Events",
-      "client": "Rebellion",
+      "client": "MitchDB",
       "year": "2026",
-      "location": "Haaren",
-      "description": "Live highlights of Deezl vs Nightcraft on Rebellion’s Mainstage.",
-      "fullDescription": "A selection of live clips capturing Deezl vs Nightcraft performing on the Mainstage at Rebellion.",
-      "poster": "/media/images/posters/Hero1.jpg",
-      "videoUrl": "/media/videos/hero/hero1.mp4",
+      "location": "Tilburg",
+      "description": "Event recaps for Spanish Heat",
+      "fullDescription": "Ongoing video coverage for Spanish Heat, creating event recaps that capture the atmosphere and key moments of each event.",
+      "poster": "/media/images/posters/Hero3.jpg",
+      "videoUrl": "/media/videos/hero/hero3.mp4",
       "videoType": "mp4",
       "aspectRatio": "16:9",
       "featuredInHero": true,
       "heroDurationSec": 9,
       "role": "Videographer & Editor",
       "deliverables": [
-        "Live Clips"
+        "9:16 Social Reel",
+        "Aftermovie"
       ],
       "services": [
         "Events"
@@ -49,24 +50,23 @@
       ]
     },
     {
-      "id": "spanish-heat-0542",
-      "title": "Spanish Heat",
+      "id": "deezl-vs-nightcraft-live-9339",
+      "title": "DEEZL VS NIGHTCRAFT LIVE",
       "category": "Events",
-      "client": "MitchDB",
+      "client": "Rebellion",
       "year": "2026",
-      "location": "Tilburg",
-      "description": "Event recaps for Spanish Heat",
-      "fullDescription": "Ongoing video coverage for Spanish Heat, creating event recaps that capture the atmosphere and key moments of each event.",
-      "poster": "/media/images/posters/Hero3.jpg",
-      "videoUrl": "/media/videos/hero/hero3.mp4",
+      "location": "Haaren",
+      "description": "Live highlights of Deezl vs Nightcraft on Rebellion’s Mainstage.",
+      "fullDescription": "A selection of live clips capturing Deezl vs Nightcraft performing on the Mainstage at Rebellion.",
+      "poster": "/media/images/posters/Hero1.jpg",
+      "videoUrl": "/media/videos/hero/hero1.mp4",
       "videoType": "mp4",
       "aspectRatio": "16:9",
       "featuredInHero": true,
       "heroDurationSec": 9,
       "role": "Videographer & Editor",
       "deliverables": [
-        "9:16 Social Reel",
-        "Aftermovie"
+        "Live Clips"
       ],
       "services": [
         "Events"
@@ -105,22 +105,23 @@
       "id": "hero-deezl-vs-nightcraft-live-9339-9339",
       "layout": "widescreen",
       "credit": "Rebellion",
-      "projectId": "warehouse-8475",
+      "projectId": "deezl-vs-nightcraft-live-9339",
       "durationMs": 5000,
       "panels": [
         {
           "id": "p-w-1797015009339",
-          "credit": "Warehouse",
-          "projectId": "warehouse-8475",
+          "credit": "DEEZL VS NIGHTCRAFT LIVE",
+          "projectId": "deezl-vs-nightcraft-live-9339",
           "motionPreset": "drift-in",
-          "poster": "/media/images/posters/Hero1.jpg"
+          "poster": "/media/images/posters/Hero2.jpg",
+          "videoUrl": "/media/videos/hero/hero1.mp4"
         }
       ]
     },
     {
       "id": "hero-wide-60230",
       "layout": "widescreen",
-      "credit": "Groovebox Events",
+      "credit": "Spanish Heat",
       "projectId": "warehouse-8475",
       "durationMs": 5000,
       "panels": [
@@ -129,7 +130,7 @@
           "credit": "Warehouse",
           "projectId": "warehouse-8475",
           "motionPreset": "drift-in",
-          "poster": "/media/images/posters/Hero4.jpg",
+          "poster": "/media/images/posters/Hero2.jpg",
           "videoUrl": "/media/videos/hero/hero5.mp4"
         }
       ]
