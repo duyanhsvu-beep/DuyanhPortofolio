@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { BIOGRAPHY, BRAND } from '../data';
-import overmijImg from '../assets/images/Overmij.jpg';
 
 export default function About() {
   return (
@@ -20,7 +19,7 @@ export default function About() {
           >
             <div className="relative overflow-hidden rounded-lg bg-[#0D0D0D] border border-white/10 aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-[540px] w-full max-w-md lg:max-w-none mx-auto">
               <img
-                src={overmijImg}
+                src="/media/images/portraits/Overmij.PNG"
                 alt="Portrait of Duy Anh, founder of VUVISUALS"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover object-center"
